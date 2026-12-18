@@ -1,0 +1,179 @@
+# docker — format: scope[,scope]|flag[=][,flag[=]]|description   ("=" = takes a value)
+@subcommands
+@nested compose container image volume network system buildx builder
+@stop run create exec
+@alias docker podman
+
+# global
+*|-H=,--host=|Daemon socket to connect to
+*|--context=|Use a named docker context
+*|-D,--debug|Enable debug mode
+*|-l=,--log-level=|Log level (debug, info, warn, error, fatal)
+*|--config=|Location of client config files
+*|-v,--version|Print version information
+*|-h,--help|Show help
+
+# docker run / create
+run,create|-d,--detach|Run in the background and print the container ID
+run,create|-i,--interactive|Keep STDIN open
+run,create|-t,--tty|Allocate a pseudo-terminal
+run,create|--rm|Automatically remove the container when it exits
+run,create|-p=,--publish=|Publish a port: host:container
+run,create|-P,--publish-all|Publish all exposed ports to random host ports
+run,create|--expose=|Expose a port without publishing it
+run,create|-v=,--volume=|Bind mount / volume: host:container[:ro]
+run,create|--mount=|Attach a filesystem mount (type=bind,src=…,dst=…)
+run,create|--tmpfs=|Mount a tmpfs directory
+run,create|-e=,--env=|Set an environment variable (KEY=value)
+run,create|--env-file=|Read environment variables from a file
+run,create|--name=|Give the container a name
+run,create|--network=,--net=|Connect the container to a network
+run,create|--network-alias=|Add a network-scoped alias
+run,create|-w=,--workdir=|Working directory inside the container
+run,create|-u=,--user=|Run as user (name|uid[:group])
+run,create|-h=,--hostname=|Container hostname
+run,create|--entrypoint=|Override the image's ENTRYPOINT
+run,create|--restart=|Restart policy (no, on-failure, always, unless-stopped)
+run,create|-m=,--memory=|Memory limit (e.g. 512m, 2g)
+run,create|--memory-swap=|Swap limit (memory + swap)
+run,create|--cpus=|Number of CPUs (e.g. 1.5)
+run,create|--platform=|Platform to run (e.g. linux/amd64)
+run,create|--pull=|Pull policy: always, missing, never
+run,create|--privileged|Give extended privileges to the container
+run,create|--read-only|Mount the root filesystem read-only
+run,create|--add-host=|Add a custom host:ip mapping
+run,create|-l=,--label=|Set metadata on the container
+run,create|--cap-add=|Add Linux capabilities
+run,create|--cap-drop=|Drop Linux capabilities
+run,create|--dns=|Custom DNS server
+run,create|--init|Run an init process (reaps zombies, forwards signals)
+run,create|-a=,--attach=|Attach to STDIN, STDOUT or STDERR
+run,create|--link=|Link to another container (legacy)
+run,create|--health-cmd=|Command to check container health
+run,create|--stop-signal=|Signal to stop the container
+run,create|--device=|Add a host device to the container
+run,create|--gpus=|GPU devices to add (e.g. all)
+run,create|--user-ns=|User namespace to use
+run,create|--security-opt=|Security options
+run,create|--log-driver=|Logging driver
+run,create|--shm-size=|Size of /dev/shm
+run,create|--ulimit=|Ulimit options
+run,create|--sysctl=|Sysctl options
+run,create|--pid=|PID namespace to use
+run,create|--ipc=|IPC mode to use
+run,create|--volumes-from=|Mount volumes from another container
+
+# docker exec
+exec|-i,--interactive|Keep STDIN open
+exec|-t,--tty|Allocate a pseudo-terminal
+exec|-d,--detach|Run the command in the background
+exec|-e=,--env=|Set an environment variable
+exec|-w=,--workdir=|Working directory inside the container
+exec|-u=,--user=|Run as user
+exec|--privileged|Give extended privileges to the command
+
+# docker build
+build|-t=,--tag=|Name and optionally tag the image (name:tag)
+build|-f=,--file=|Path to the Dockerfile
+build|--build-arg=|Set a build-time variable (KEY=value)
+build|--no-cache|Do not use the build cache
+build|--pull|Always try to pull a newer base image
+build|--target=|Build only up to this stage of a multi-stage Dockerfile
+build|--platform=|Target platform (e.g. linux/amd64,linux/arm64)
+build|-q,--quiet|Only print the image ID
+build|--progress=|Progress output: auto, plain, tty
+build|--secret=|Expose a secret to the build
+build|--ssh=|Expose SSH agent/keys to the build
+build|--load|Load the built image into the local docker image store
+build|--push|Push the built image to the registry
+build|--cache-from=|External cache sources
+build|--cache-to=|External cache destinations
+build|--label=|Set metadata on the image
+
+# docker ps / images / logs / rm / ...
+ps|-a,--all|Show all containers, including stopped ones
+ps|-q,--quiet|Only display container IDs
+ps|-f=,--filter=|Filter output (e.g. status=exited)
+ps|-n=,--last=|Show the n last created containers
+ps|-l,--latest|Show the latest created container
+ps|-s,--size|Display total file sizes
+ps|--format=|Format output using a Go template
+ps|--no-trunc|Do not truncate output
+images,image ls|-a,--all|Show intermediate images too
+images,image ls|-q,--quiet|Only show image IDs
+images,image ls|-f=,--filter=|Filter output
+images,image ls|--format=|Format output using a Go template
+images,image ls|--digests|Show digests
+images,image ls|--no-trunc|Do not truncate output
+logs|-f,--follow|Follow log output
+logs|-n=,--tail=|Number of lines to show from the end of the logs
+logs|-t,--timestamps|Show timestamps
+logs|--since=|Only logs since a timestamp or duration (e.g. 10m)
+logs|--until=|Only logs before a timestamp or duration
+rm|-f,--force|Force removal of a running container
+rm|-v,--volumes|Also remove anonymous volumes
+rm|-l,--link|Remove the specified link
+rmi|-f,--force|Force removal of the image
+rmi|--no-prune|Do not delete untagged parents
+stop|-t=,--time=|Seconds to wait before killing the container
+stop|-s=,--signal=|Signal to send
+kill|-s=,--signal=|Signal to send
+pull|-a,--all-tags|Download all tagged images in the repository
+pull|-q,--quiet|Suppress verbose output
+pull|--platform=|Pull for this platform
+push|-a,--all-tags|Push all tags of the image
+push|-q,--quiet|Suppress verbose output
+inspect|-f=,--format=|Format output using a Go template
+inspect|-s,--size|Display total file sizes
+inspect|--type=|Return JSON for the given type
+cp|-a,--archive|Archive mode (copy all uid/gid information)
+cp|-L,--follow-link|Always follow symbolic links in SRC_PATH
+system prune,prune|-a,--all|Remove all unused images, not just dangling ones
+system prune,prune|-f,--force|Do not ask for confirmation
+system prune,prune|--volumes|Also prune volumes
+system prune,prune|--filter=|Provide a filter value
+
+# docker compose (flags between "compose" and the command)
+compose|-f=,--file=|Compose file(s) to use
+compose|-p=,--project-name=|Project name
+compose|--profile=|Enable a profile
+compose|--env-file=|Alternate environment file
+compose|--project-directory=|Alternate working directory
+compose|--parallel=|Max parallelism (-1 = unlimited)
+compose|--dry-run|Execute in dry-run mode
+compose up|-d,--detach|Run containers in the background
+compose up|--build|Build images before starting
+compose up|--no-build|Do not build images, even if missing
+compose up|--force-recreate|Recreate containers even if unchanged
+compose up|--no-recreate|Do not recreate existing containers
+compose up|--no-deps|Do not start linked services
+compose up|--remove-orphans|Remove containers for services not in the compose file
+compose up|--scale=|Scale a service: SERVICE=NUM
+compose up|--abort-on-container-exit|Stop everything when one container exits
+compose up|--wait|Wait for services to be running/healthy
+compose up|--pull=|Pull policy: always, missing, never
+compose up|-V,--renew-anon-volumes|Recreate anonymous volumes
+compose up|--attach=|Attach to specific services
+compose down|-v,--volumes|Also remove named and anonymous volumes
+compose down|--rmi=|Remove images: all or local
+compose down|--remove-orphans|Remove containers for services not in the compose file
+compose down|-t=,--timeout=|Shutdown timeout in seconds
+compose logs|-f,--follow|Follow log output
+compose logs|--tail=|Number of lines to show from the end
+compose logs|-t,--timestamps|Show timestamps
+compose logs|--since=|Logs since a timestamp or duration
+compose build|--no-cache|Do not use the build cache
+compose build|--pull|Always pull newer base images
+compose build|--build-arg=|Set a build-time variable
+compose exec|-d,--detach|Run the command in the background
+compose exec|-e=,--env=|Set an environment variable
+compose exec|-T,--no-TTY|Disable pseudo-TTY allocation
+compose exec|-u=,--user=|Run as user
+compose exec|-w=,--workdir=|Working directory
+compose run|--rm|Remove the container when it exits
+compose run|-d,--detach|Run in the background
+compose run|-e=,--env=|Set an environment variable
+compose run|-T,--no-TTY|Disable pseudo-TTY allocation
+compose run|--service-ports|Publish the service's ports
+compose ps|-a,--all|Show all containers, including stopped ones
+compose ps|-q,--quiet|Only display IDs

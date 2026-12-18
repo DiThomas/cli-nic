@@ -1,0 +1,146 @@
+# helm — format: scope[,scope]|flag[=][,flag[=]]|description   ("=" = takes a value)
+@subcommands
+@nested repo dependency dep show get plugin registry search env
+@alias helm
+
+# global
+*|-n=,--namespace=|Kubernetes namespace to use
+*|--kube-context=|kubeconfig context to use
+*|--kubeconfig=|Path to the kubeconfig file
+*|--kube-apiserver=|Address of the Kubernetes API server
+*|--kube-token=|Bearer token for authentication
+*|--kube-as-user=|Impersonate this user
+*|--kube-as-group=|Impersonate this group
+*|--kube-ca-file=|CA file for the API server connection
+*|--kube-insecure-skip-tls-verify|Do not verify the API server's TLS certificate
+*|--debug|Verbose output (shows the API calls and rendered manifests)
+*|--burst-limit=|Client-side throttling limit
+*|--qps=|Queries per second to the API server
+*|--registry-config=|Path to the registry config file
+*|--repository-cache=|Path to the cached repository index files
+*|--repository-config=|Path to the repositories file
+*|-h,--help|Show help
+
+# values / release options shared by several commands
+install,upgrade,template,lint|-f=,--values=|YAML values file (can be repeated; later files win)
+install,upgrade,template,lint|--set=|Set a value on the command line (key=val,key2=val2)
+install,upgrade,template,lint|--set-string=|Set a value, always as a string
+install,upgrade,template,lint|--set-file=|Set a value from the contents of a file
+install,upgrade,template,lint|--set-json=|Set a value from a JSON string
+install,upgrade,template,pull,show|--version=|Chart version (or version range)
+install,upgrade,template,pull,show|--repo=|Chart repository URL
+install,upgrade,template,pull,show|--devel|Also consider pre-release (alpha, beta, rc) versions
+install,upgrade,template,pull,show|--username=|Chart repository username
+install,upgrade,template,pull,show|--password=|Chart repository password
+install,upgrade,template,pull,show|--pass-credentials|Pass credentials to all domains
+install,upgrade,template,pull,show|--ca-file=|Verify the repository server with this CA bundle
+install,upgrade,template,pull,show|--insecure-skip-tls-verify|Skip TLS certificate checks for the chart download
+install,upgrade,template,pull,show|--verify|Verify the chart's provenance before using it
+install,upgrade,template,pull,show|--keyring=|Keyring with public keys for --verify
+install,upgrade,template|--dry-run=|Simulate the operation: none, client or server
+install,upgrade,uninstall,rollback|--timeout=|Time to wait for operations (e.g. 5m0s)
+install,upgrade,uninstall,rollback|--wait|Wait until all resources are ready
+install,upgrade,uninstall,rollback|--wait-for-jobs|Also wait for Jobs to complete
+install,upgrade,uninstall,rollback|--no-hooks|Skip running hooks
+install,upgrade,uninstall,rollback|--description=|Custom description for the release
+list,ls,status,history,install,upgrade,get,show,repo,search|-o=,--output=|Output format: table, json, yaml
+
+# install / upgrade
+install,upgrade|--create-namespace|Create the release namespace if it does not exist
+install,upgrade|--atomic|Roll back / delete the release if it fails (implies --wait)
+install,upgrade|--dependency-update|Update chart dependencies before installing
+install,upgrade|--cleanup-on-fail|Delete newly created resources when the operation fails
+install,upgrade|--skip-crds|Do not install CRDs
+install,upgrade|--skip-schema-validation|Skip validating values against values.schema.json
+install,upgrade|--render-subchart-notes|Also render the notes of subcharts
+install,upgrade|--post-renderer=|Executable to post-process rendered manifests
+install,upgrade|--hide-secret|Do not print secrets with --dry-run
+install,upgrade|--take-ownership|Adopt resources already owned by another release
+install,upgrade|--force|Force resource updates by replacement
+install,upgrade|--disable-openapi-validation|Skip validating rendered templates against the OpenAPI schema
+install|-g,--generate-name|Generate a release name
+install|--name-template=|Template for the generated release name
+install|--replace|Re-use a name that is no longer in use
+upgrade|-i,--install|Install the release if it does not exist yet
+upgrade|--reuse-values|Reuse the last release's values and merge in overrides
+upgrade|--reset-values|Reset to the chart's built-in values
+upgrade|--reset-then-reuse-values|Reset to chart values, then reapply the last release's overrides
+upgrade|--history-max=|Max revisions to keep (0 = unlimited)
+upgrade|--atomic|Roll back automatically if the upgrade fails (implies --wait)
+
+# template / lint / package / create
+template|-s=,--show-only=|Only render this template file
+template|--validate|Validate against the cluster (needs access)
+template|--include-crds|Include CRDs in the output
+template|--output-dir=|Write rendered files to this directory
+template|-a=,--api-versions=|Kubernetes API versions for Capabilities.APIVersions
+template|--kube-version=|Kubernetes version for Capabilities.KubeVersion
+template|--is-upgrade|Set .Release.IsUpgrade instead of .Release.IsInstall
+lint|--strict|Fail on lint warnings
+lint|--with-subcharts|Also lint dependent charts
+lint|-q,--quiet|Only print warnings and errors
+lint|--kube-version=|Kubernetes version for Capabilities.KubeVersion
+package|-d=,--destination=|Where to write the package (default: current dir)
+package|--app-version=|Set appVersion in Chart.yaml
+package|-u,--dependency-update|Update dependencies before packaging
+package|--sign|Sign the package with a PGP key
+package|--key=|Name of the key to sign with
+package|--version=|Set the chart version
+create|-p=,--starter=|Starter chart to scaffold from
+
+# release inspection / lifecycle
+list,ls|-A,--all-namespaces|Releases in all namespaces
+list,ls|-a,--all|Show all releases, including failed and uninstalled
+list,ls|-f=,--filter=|Regex filter on release names
+list,ls|-l=,--selector=|Label selector
+list,ls|-q,--short|Only print release names
+list,ls|-d,--date|Sort by release date
+list,ls|-r,--reverse|Reverse the sort order
+list,ls|-m=,--max=|Max number of releases to return
+list,ls|--deployed|Only deployed releases
+list,ls|--failed|Only failed releases
+list,ls|--pending|Only pending releases
+list,ls|--superseded|Only superseded releases
+list,ls|--uninstalled|Only uninstalled releases (needs --keep-history)
+list,ls|--uninstalling|Only releases being uninstalled
+status|--revision=|Show a specific revision
+status|--show-desc|Show the description of the release
+status|--show-resources|Show the resources of the release
+history|--max=|Max number of revisions to show
+rollback|--force|Force resource updates by replacement
+rollback|--cleanup-on-fail|Delete new resources if the rollback fails
+rollback|--dry-run|Simulate the rollback
+rollback|--history-max=|Max revisions to keep
+rollback|--recreate-pods|Restart pods for the resource if applicable
+uninstall,delete|--keep-history|Keep the release history instead of deleting it
+uninstall,delete|--dry-run|Simulate the uninstall
+uninstall,delete|--cascade=|Dependent deletion: background, foreground, orphan
+test|--logs|Dump the test pod logs
+test|--filter=|Run only matching tests (name=..., !name=...)
+get|--revision=|Get a specific revision
+get values|-a,--all|Include computed (default + overridden) values
+get values|--revision=|Get a specific revision
+
+# repositories / charts
+repo add|--force-update|Replace an existing repo with the same name
+repo add|--no-update|Ignore an existing repo with the same name
+repo add|--username=|Repository username
+repo add|--password=|Repository password
+repo add|--pass-credentials|Pass credentials to all domains
+repo add|--insecure-skip-tls-verify|Skip TLS certificate checks
+repo add|--ca-file=|Verify the repository with this CA bundle
+repo update|--fail-on-repo-update-fail|Fail if any repository update fails
+search repo,search hub|-l,--versions|Show all versions, not just the latest
+search repo|-r=,--regexp=|Treat the search keyword as a regular expression
+search repo|--devel|Include pre-release versions
+search repo|--version=|Only versions matching this constraint
+search repo|--max-col-width=|Maximum column width for table output
+pull|--untar|Unpack the chart after downloading
+pull|--untardir=|Directory to unpack into (with --untar)
+pull|-d=,--destination=|Where to download the chart
+show values,show all|--jsonpath=|Print only this JSONPath expression of the values
+dependency update,dependency build,dep update,dep build|--skip-refresh|Do not refresh the local repository cache
+dependency update,dependency build,dep update,dep build|--verify|Verify the packages against signatures
+dependency update,dependency build,dep update,dep build|--keyring=|Keyring with public keys for --verify
+version|--short|Print only the version number
+version|--template=|Go template for the output

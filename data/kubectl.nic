@@ -1,0 +1,125 @@
+# kubectl — format: scope[,scope]|flag[=][,flag[=]]|description   ("=" = takes a value)
+@subcommands
+@alias kubectl k
+
+# global
+*|-n=,--namespace=|Namespace to use
+*|--context=|kubeconfig context to use
+*|--kubeconfig=|Path to the kubeconfig file
+*|--cluster=|kubeconfig cluster to use
+*|--user=|kubeconfig user to use
+*|-s=,--server=|Address of the API server
+*|--token=|Bearer token for authentication
+*|--as=|Impersonate this user
+*|--as-group=|Impersonate this group
+*|-v=,--v=|Log verbosity level (0-9)
+*|--request-timeout=|Time to wait before giving up on a request
+*|--insecure-skip-tls-verify|Do not verify the server's TLS certificate
+*|--cache-dir=|Default cache directory
+*|-h,--help|Show help
+
+# shared by many subcommands
+get,apply,create,delete,patch,edit,replace,label,annotate,run,expose,set,scale,autoscale|-o=,--output=|Output format: json, yaml, wide, name, jsonpath=…, custom-columns=…
+apply,create,delete,get,describe,replace,edit,patch,diff,rollout,label,annotate,scale,set,expose,wait|-f=,--filename=|File, directory or URL with the resource definition
+apply,create,delete,get,describe,replace,edit,patch,diff|-k=,--kustomize=|Process a kustomization directory
+apply,create,delete,get,describe,replace,edit,patch,diff|-R,--recursive|Process the directory recursively
+apply,create,delete,replace,patch,label,annotate,run,expose,set,scale|--dry-run=|none, client or server: simulate without persisting
+get,describe,delete,label,annotate,apply,scale,wait,top,rollout|-l=,--selector=|Label selector (e.g. app=web,env=prod)
+get,describe,delete,top,label,annotate,wait|-A,--all-namespaces|Across all namespaces
+get,describe,delete,label,annotate,wait|--field-selector=|Field selector (e.g. status.phase=Running)
+
+# get / describe
+get|-w,--watch|Watch for changes after listing
+get|--watch-only|Watch for changes without listing first
+get|--show-labels|Show labels as the last column
+get|-L=,--label-columns=|Show these labels as columns
+get|--sort-by=|Sort by a JSONPath expression (e.g. .metadata.creationTimestamp)
+get|--no-headers|Do not print the header row
+get|--show-kind|Show the resource type in the name
+get|--show-managed-fields|Keep managedFields in JSON/YAML output
+get|--chunk-size=|Return large lists in chunks
+get|--ignore-not-found|Do not error if the resource is missing
+describe|--show-events|Include recent events (default true)
+
+# apply / create / delete / replace
+apply|--server-side|Run apply on the server (server-side apply)
+apply|--force-conflicts|Take over fields owned by other managers
+apply|--prune|Delete resources no longer in the applied set
+apply|--validate=|Schema validation: strict, warn, ignore
+apply|--force|Delete and re-create when the update fails
+apply|--wait|Wait for resources to be gone before returning
+apply|--overwrite|Overwrite live annotation changes
+create|--validate=|Schema validation: strict, warn, ignore
+create|--image=|Container image (for create deployment/job)
+create|--replicas=|Number of replicas (for create deployment)
+create|--from-literal=|Key=value pair for a configmap/secret
+create|--from-file=|File/directory to use for a configmap/secret
+create|--from-env-file=|Env file to use for a configmap/secret
+create|--save-config|Save the configuration in an annotation
+delete|--all|Delete all resources of this type
+delete|--force|Immediately remove from the API (skip graceful shutdown)
+delete|--grace-period=|Seconds to wait before force-killing (-1 = default)
+delete|--now|Shortcut for --grace-period=1
+delete|--wait=|Wait for deletion to finish (default true)
+delete|--cascade=|Dependent deletion: background, foreground, orphan
+delete|--ignore-not-found|Do not error if the resource is missing
+replace|--force|Delete and re-create the resource
+
+# logs / exec / port-forward / cp
+logs|-f,--follow|Stream the logs
+logs|-c=,--container=|Container name
+logs|--all-containers|Logs of all containers in the pod
+logs|--tail=|Lines from the end of the logs (-1 = all)
+logs|--since=|Only logs newer than a duration (e.g. 5m, 1h)
+logs|--since-time=|Only logs after an RFC3339 timestamp
+logs|-p,--previous|Logs of the previous (crashed) container instance
+logs|--timestamps|Include timestamps on each line
+logs|--prefix|Prefix each line with pod and container name
+logs|--max-log-requests=|Max concurrent log streams with -l
+exec|-i,--stdin|Pass STDIN to the container
+exec|-t,--tty|Allocate a TTY
+exec|-c=,--container=|Container name
+exec|-f=,--filename=|File identifying the resource to exec into
+run|--image=|Container image to run
+run|-i,--stdin|Keep STDIN open
+run|-t,--tty|Allocate a TTY
+run|--rm|Delete the pod after it exits
+run|--restart=|Restart policy: Always, OnFailure, Never
+run|--env=|Environment variable (KEY=value)
+run|--port=|Port the container exposes
+run|--command|Treat the arguments after -- as the command, not args
+run|-l=,--labels=|Labels to apply to the pod
+run|--overrides=|Inline JSON to override the generated object
+port-forward|--address=|Addresses to listen on (default localhost)
+port-forward|--pod-running-timeout=|How long to wait for a running pod
+cp|-c=,--container=|Container name
+cp|--no-preserve|Do not preserve ownership and permissions
+cp|--retries=|Retries on transient failures
+
+# scale / rollout / patch / top / config
+scale|--replicas=|Desired number of replicas
+scale|--current-replicas=|Only scale if currently this many replicas
+scale|--timeout=|Time to wait before giving up
+rollout|--timeout=|Time to wait before giving up
+rollout|-w,--watch|Watch the rollout status
+rollout|--to-revision=|Revision to roll back to
+patch|-p=,--patch=|The patch to apply
+patch|--type=|Patch type: json, merge, strategic
+patch|--patch-file=|File containing the patch
+label|--overwrite|Overwrite an existing label
+label|--list|List labels for the resource
+annotate|--overwrite|Overwrite an existing annotation
+top|--containers|Show per-container usage
+top|--sort-by=|Sort by cpu or memory
+top|--no-headers|Do not print the header row
+edit|--save-config|Save the configuration in an annotation
+diff|--server-side|Diff against server-side apply result
+wait|--for=|Condition to wait for (e.g. condition=Ready, delete)
+wait|--timeout=|Time to wait before giving up
+auth|--list|List all permissions in the namespace
+expose|--port=|Port the service listens on
+expose|--target-port=|Port on the pod to forward to
+expose|--type=|Service type: ClusterIP, NodePort, LoadBalancer
+expose|--name=|Name of the service
+config|--minify|Only show the current context
+config|--raw|Show raw, unredacted data

@@ -1,0 +1,61 @@
+# mvn — format: scope[,scope]|flag[=][,flag[=]]|description   ("=" = takes a value)
+# No subcommands: everything lives in scope "*". Words without a dash are
+# lifecycle phases / well-known goals.
+@alias mvn mvnw mvnd
+
+*|-D=,--define=|Define a system property (-Dkey=value)
+*|-DskipTests|Compile tests but do not run them
+*|-Dmaven.test.skip|Skip compiling AND running tests
+*|-DskipITs|Skip integration tests (failsafe)
+*|-Dtest|Run only matching tests (-Dtest=MyTest#method)
+*|-Dspring-boot.run.profiles|Spring profiles for spring-boot:run
+*|-P=,--activate-profiles=|Activate profiles (comma separated)
+*|-pl=,--projects=|Build only these modules
+*|-am,--also-make|Also build modules the selected ones depend on
+*|-amd,--also-make-dependents|Also build modules that depend on the selected ones
+*|-rf=,--resume-from=|Resume the reactor from this module
+*|-T=,--threads=|Thread count (e.g. 4 or 1C = one per core)
+*|-f=,--file=|Use this POM file
+*|-s=,--settings=|Alternate user settings.xml
+*|-gs=,--global-settings=|Alternate global settings.xml
+*|-o,--offline|Work offline
+*|-U,--update-snapshots|Force re-check of remote SNAPSHOTs/releases
+*|-N,--non-recursive|Do not recurse into sub-modules
+*|-q,--quiet|Only show errors
+*|-X,--debug|Debug output
+*|-e,--errors|Show full stack traces for errors
+*|-B,--batch-mode|Non-interactive mode, no colour/progress
+*|-ntp,--no-transfer-progress|Hide download/upload progress
+*|-fae,--fail-at-end|Fail at the end, only for builds depending on the failure
+*|-ff,--fail-fast|Stop at the first failure (default)
+*|-fn,--fail-never|Never fail the build
+*|-c,--strict-checksums|Fail if checksums do not match
+*|-C,--lax-checksums|Warn if checksums do not match
+*|-V,--show-version|Print version and continue building
+*|-v,--version|Print version and exit
+*|-h,--help|Show help
+*|-l=,--log-file=|Write output to this file
+*|-t=,--toolchains=|Alternate toolchains file
+*|-b=,--builder=|Alternate build strategy
+*|-llr,--legacy-local-repository|Use the legacy local repository behaviour
+
+*|clean|Phase: delete the target/ directory
+*|validate|Phase: check that the project is correct
+*|compile|Phase: compile the main sources
+*|test-compile|Phase: compile the test sources
+*|test|Phase: run unit tests
+*|package|Phase: build the jar/war
+*|verify|Phase: run integration tests and checks
+*|install|Phase: copy the artifact into ~/.m2
+*|deploy|Phase: publish the artifact to the remote repository
+*|site|Phase: generate the project site
+*|spring-boot:run|Run the Spring Boot application
+*|spring-boot:build-image|Build an OCI image with buildpacks
+*|dependency:tree|Print the dependency tree
+*|dependency:resolve|Resolve and list dependencies
+*|dependency:go-offline|Download everything needed to build offline
+*|versions:display-dependency-updates|List newer dependency versions
+*|versions:set|Set the project version
+*|help:effective-pom|Print the effective POM
+*|release:prepare|Prepare a release (tag, bump versions)
+*|release:perform|Perform the release
